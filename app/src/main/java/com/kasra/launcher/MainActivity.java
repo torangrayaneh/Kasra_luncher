@@ -21,7 +21,7 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        dark = getPreferences(0).getBoolean("dark", true);
+        dark = getSharedPreferences("kasra", MODE_PRIVATE).getBoolean("dark", true);
         applyPalette();
         getWindow().setStatusBarColor(bg);
         getWindow().setNavigationBarColor(bg);
