@@ -78,7 +78,7 @@ class MainActivity : Activity() {
         search = EditText(this).apply {
             hint = "جستجوی برنامه‌ها"
             textSize = 15f
-            singleLine = true
+            maxLines = 1
             setTextColor(fg)
             setHintTextColor(if (darkMode) 0xFF9EA6B8.toInt() else 0xFF687184.toInt())
             setPadding(18, 10, 18, 10)
