@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -191,7 +192,7 @@ fun HomeScreen(
 }
 
 private fun Modifier.sizeDot(size: androidx.compose.ui.unit.Dp): Modifier =
-    this.then(Modifier.padding(0.dp).height(size))
+    this.then(Modifier.size(size))
 
 private fun currentTime(): String =
     SimpleDateFormat("HH:mm", Locale("fa", "IR")).format(Date())

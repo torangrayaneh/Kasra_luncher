@@ -20,7 +20,21 @@ fun IOSDock(
     onLaunch: (AppInfo) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val pinned = apps.take(4)
+    val preferredPackages = listOf(
+        "com.google.android.dialer",
+        "com.android.dialer",
+        "com.android.contacts",
+        "com.google.android.apps.messaging",
+        "com.android.mms",
+        "com.android.camera",
+        "com.miui.camera",
+        "com.android.chrome",
+        "com.google.android.apps.chrome"
+    )
+    val preferred = preferredPackages.mapNotNull { pkg -> apps.firstOrNull { it.packageName == pkg } }
+        .distinctBy { it.packageName }
+    val pinned = (preferred + apps.filterNot { app -> preferred.any { it.packageName == app.packageName } })
+        .take(4)
     Row(
         modifier = modifier
             .fillMaxWidth()
